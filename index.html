@@ -107,15 +107,6 @@ body{margin:0}[hidden]{display:none!important}#v-old,#v-new{position:relative;mi
 #v-old .wrap{border-radius:0}
 #v-old nav a i{width:60px;height:64px}
 #v-old nav a{font-size:12.5px}}
-#v-old .mv{display:flex;align-items:center;gap:18px;margin-top:12px;background:var(--soft);border:2px solid var(--coral);border-bottom:8px solid var(--coral-d);border-radius:var(--r);padding:16px 22px;color:var(--text);text-decoration:none}
-#v-old .mv .mo{flex:none;width:52px;height:52px;border-radius:50%;background:#f2b95a;box-shadow:inset -11px -5px 0 rgba(0,0,0,.12)}
-#v-old .mv .mt{flex:1;min-width:0}
-#v-old .mv small{display:block;font-size:13px;font-weight:700;color:#b8503d;letter-spacing:.08em}
-#v-old .mv strong{display:block;font:400 22px/1.3 Jua,"Noto Sans KR",sans-serif}
-#v-old .mv span.d{display:block;font-size:14px;color:var(--mute)}
-#v-old .mv .go{flex:none;background:var(--coral);color:#2d1f1c;font-weight:700;font-size:14px;padding:8px 18px;border-radius:99px;border-bottom:3px solid var(--coral-d);white-space:nowrap}
-#v-old .mv:hover .go{background:#f7c9bd}
-@media(max-width:700px){#v-old .mv{flex-wrap:wrap}#v-old .mv .go{margin-left:70px}}
 #v-old .vs{display:flex;align-items:center;gap:6px}
 #v-old .vs button{font:700 13px "Noto Sans KR",sans-serif;padding:6px 14px;border-radius:99px;border:2px solid #f4c9bf;background:transparent;color:#f4c9bf;cursor:pointer;min-height:36px}
 #v-old .vs button[aria-pressed="true"]{background:#f4c9bf;color:#3a2420}
@@ -322,7 +313,7 @@ body{margin:0}[hidden]{display:none!important}#v-old,#v-new{position:relative;mi
 <a class="lay lb" href="tel:07042917572"><small>성장 · 성조숙증 클리닉</small><b>070-4291-7572</b><span class="cb"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.2.2 2.4.56 3.5a1 1 0 01-.25 1z"/></svg></span></a></div>
 <div class="sg"><button type="button" aria-pressed="true" data-sw="0">일반</button><button type="button" aria-pressed="false" data-sw="1">성장 클리닉</button></div></div></article>
 
-<article class="bx" tabindex="0"><p class="eb">예약</p><h3>예약제로 운영해요</h3><p class="d">대기 시간 단축을 위해 예약제로 운영합니다. 예약·당일접수 마감 후에는 당일 진료가 어렵습니다.</p><div class="bd stp"><div><i>1</i>전화로 예약 접수</div><div><i>2</i>예약한 날 내원</div><div><i>3</i>대기 없이 진료</div><div class="nw" data-end="2026-11-02"><i>!</i>클리닉 신환 접수 · 11월 2일(월) 9시부터 전화</div></div></article>
+<article class="bx" tabindex="0"><p class="eb">예약</p><h3>예약제로 운영해요</h3><p class="d">대기 시간 단축을 위해 예약제로 운영합니다. 예약·당일접수 마감 후에는 당일 진료가 어렵습니다.</p><div class="bd stp"><div><i>1</i>전화로 예약 접수</div><div><i>2</i>예약한 날 내원</div><div><i>3</i>대기 없이 진료</div><div class="nw" data-end="2027-01-02"><i>!</i>1월 클리닉 신환 접수 · 1월 2일(토) 9시부터 전화</div></div></article>
 
 <article class="bx" tabindex="0"><p class="eb">진료 시간표</p><h3>진료 시간</h3><div class="bd" id="hrs">
 <div class="hr" data-d="1,2,5"><span>월 · 화 · 금</span><span>9:00 ~ 18:00</span></div><div class="hr" data-d="3"><span>수</span><span>14:00 ~ 18:00</span></div><div class="hr" data-d="4"><span>목</span><span>휴진</span></div><div class="hr" data-d="6"><span>토</span><span>8:00 ~ 12:00</span></div><div class="hr" data-d="0"><span>일 · 공휴일</span><span>휴진</span></div></div><p class="d">점심시간 오후 1:00 ~ 2:00</p></article>
@@ -557,8 +548,7 @@ body{margin:0}[hidden]{display:none!important}#v-old,#v-new{position:relative;mi
 <div class="status" aria-live="polite"><span class="badge" id="badge">확인 중</span><p class="big" id="today"></p><p id="sub"></p></div>
 <a class="call" href="tel:0542537576"><span>전화 예약</span><strong>054-253-7576</strong></a>
 </div>
-<div class="notice" data-end="2026-11-20"><b>휴진</b> 2026년 11월 20일(금) 휴진합니다.<small></small></div>
-<div class="notice"><b>예약</b> 클리닉 신환 접수는 11월 2일 월요일 9시 부터 전화 접수합니다.<small></small></div>
+<div class="notice" id="clinicNotice" data-end="2027-01-02"><b>예약</b> 1월 클리닉 신환 접수는 1월 2일 토요일 9시부터 전화 접수합니다.<small></small></div>
 <div class="notice"><b>진료안내</b> 저희 병원은 예약제로 운영됩니다. 예약하지 않고 오시면 대기시간이 길어지거나 진료가 어려울 수 있으니, 전화예약 후 예약된 진료일에 내원해 주세요.</div>
 <div class="notice" id="upc" hidden></div>
 <h2 style="margin-top:36px">진료 시간</h2>
@@ -576,7 +566,6 @@ body{margin:0}[hidden]{display:none!important}#v-old,#v-new{position:relative;mi
 <div class="card"><p>중간 검사 시 금식이 원칙입니다.</p></div>
 <div class="card"><p>45분 검사: 주사 맞고 45분 후에 한 번 채혈합니다.</p></div>
 </div>
-<a class="mv" style="margin-top:28px" href="https://meta-dal.onrender.com" target="_blank" rel="noopener"><span class="mo" aria-hidden="true"></span><span class="mt"><small>METAVERSE</small><strong>메타버스 달소아과 방문하기</strong><span class="d">접수부터 진료, 주사, 엑스레이까지 아이와 함께 미리 체험해 보세요.</span></span><span class="go">새창으로 열기 ↗</span></a>
 </section>
 
 <section class="pg" id="p-doctors">
@@ -768,10 +757,35 @@ body{margin:0}[hidden]{display:none!important}#v-old,#v-new{position:relative;mi
 <footer><div><span>&copy; 2015 달소아과, Inc.</span><span class="vs" role="group" aria-label="디자인 선택"><span>디자인</span><button type="button" data-view="old" aria-pressed="true">달 type</button><button type="button" data-view="new" aria-pressed="false">벤토그리드 type</button></span><a href="#" id="top">맨 위로</a></div></footer>
 
 </div>
+<script src="data.js"></script>
+<script>(function(){var K=window.DK;if(!K)return;
+function e(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function all(q,f){document.querySelectorAll(q).forEach(f)}
+function p(n){return('0'+n).slice(-2)}
+var W='일월화수목금토';
+function day(k){var a=k.split('-');return new Date(a[0],a[1]-1,a[2])}
+function md(k){var d=day(k);return (d.getMonth()+1)+'월 '+d.getDate()+'일('+W[d.getDay()]+')'}
+window.CLOX=[];var T={full:'휴진',am:'오전 휴진',pm:'오후 휴진'},now=new Date(),h='';
+K.closures.slice().sort(function(a,b){return a.from<b.from?-1:1}).forEach(function(c){
+ var end=c.to||c.from;
+ for(var d=day(c.from),i=0;i<60;i++,d.setDate(d.getDate()+1)){var k=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());if(k>end)break;CLOX.push({d:k,t:c.t,n:c.n})}
+ if(now<=new Date(end+'T23:59:59'))h+='<div class="notice"><b>휴진</b> '+md(c.from)+(end>c.from?' ~ '+md(end):'')+' '+e(c.n?c.n+' ':'')+T[c.t]+'합니다.</div>'});
+var box=document.getElementById('clinicNotice');box.insertAdjacentHTML('beforebegin',h);
+var C=K.clinic,show=!!C.date;box.hidden=!show;all('#v-new .nw',function(n){if(!show)n.remove()});
+if(show){var t=C.time.split(':'),when=md(C.date)+' '+(+t[0])+'시'+(+t[1]?' '+(+t[1])+'분':'')+'부터',m=day(C.date).getMonth()+1;
+ box.dataset.end=C.date;box.innerHTML='<b>예약</b> '+m+'월 클리닉 신환 접수는 '+when+' 전화 접수합니다.<small></small>';
+ all('#v-new .nw',function(n){n.dataset.end=C.date;n.innerHTML='<i>!</i>'+m+'월 클리닉 신환 접수 · '+when+' 전화'})}
+all('.cv',function(cv){cv.querySelectorAll('ul').forEach(function(ul,i){ul.innerHTML=K.cv[i].map(function(x){return '<li>'+e(x)+'</li>'}).join('')})});
+function fill(t,list){var head=t.querySelector('.h').outerHTML;t.innerHTML=head+list.map(function(r){return '<div class="row c3">'+r.map(function(x){return '<span>'+e(x)+'</span>'}).join('')+'</div>'}).join('')}
+all('.tbl.t1',function(t){fill(t,K.proc)});
+document.querySelectorAll('.tbl.t2').forEach(function(t,i){fill(t,i%2?K.cert:K.drug)});
+var keys=['독감검사','아다셀','비타민디 검사'];
+all('.win .cl',function(c,i){var r=K.proc.filter(function(r){return r[1].indexOf(keys[i])>-1})[0];if(r)c.lastElementChild.textContent=r[2]+'원';else c.remove()});
+})();</script>
 <script>(function(){
 var NEW=document.getElementById('v-new'),OLD=document.getElementById('v-old');
 var HOL={"2026-12-25":"성탄절","2027-01-01":"새해 첫날","2027-02-06":"설 연휴","2027-02-07":"설날","2027-02-08":"설 연휴","2027-02-09":"설날 대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"노동절 대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"제헌절 대체공휴일","2027-08-15":"광복절","2027-08-16":"광복절 대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"개천절 대체공휴일","2027-10-09":"한글날","2027-10-11":"한글날 대체공휴일","2027-12-25":"성탄절","2027-12-27":"성탄절 대체공휴일"};
-var CLO=[{d:"2026-11-20",t:"full"}];
+var CLO=window.CLOX||[];
 var D=['일','월','화','수','목','금','토'],M=[[540,780],[840,1080]],SCH={0:[],1:M,2:M,3:[[840,1080]],4:[],5:M,6:[[480,720]]},TL={full:'임시 휴진',am:'오전 휴진',pm:'오후 휴진'};
 function p(n){return String(n).padStart(2,'0')}
 function iso(d){return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
@@ -796,9 +810,10 @@ function render(){
  NEW.querySelectorAll('#hrs .hr,.tbl .row[data-d]').forEach(function(r){r.classList.toggle(r.classList.contains('hr')?'now':'today',r.dataset.d.split(',').indexOf(hd)>-1)});
  var rg=[],i=0;while(rg.length<2&&i<30){var d=add(td,i);if(!SCH[d.getDay()].length)rg.push(d);i++}
  $('cr').innerHTML=rg.map(function(d){return '<div class="cl"><span>'+fd(d)+'</span><span class="tg n">'+dd(Math.round((d-td)/864e5))+'</span></div>'}).join('');
- var it=[];CLO.forEach(function(c){var d=pd(c.d);if(d>=td)it.push([d,fd(d)+' '+TL[c.t]])});
+ var it=[];CLO.forEach(function(c){var d=pd(c.d);if(d>=td)it.push([d,fd(d)+' '+(c.n||TL[c.t]),c.n])});
  Object.keys(HOL).forEach(function(h){var d=pd(h);if(d>=td)it.push([d,fd(d)+' '+HOL[h]])});
  it.sort(function(a,b){return a[0]-b[0]});
+ for(var j=it.length-1;j>0;j--){var a=it[j-1],b=it[j];if(a[2]&&a[2]===b[2]&&iso(add(a[0],1))===iso(b[0])){it[j-1]=[a[0],fd(a[0])+' ~ '+fd(b[0])+' '+a[2],a[2]];it.splice(j,1)}}
  $('cn').innerHTML=it.length?it.slice(0,3).map(function(x){return '<div class="cl"><span>'+x[1]+'</span><span class="tg">'+dd(Math.round((x[0]-td)/864e5))+'</span></div>'}).join(''):'<p class="d">예정된 공지가 없습니다.</p>';
  NEW.querySelectorAll('.nw[data-end]').forEach(function(n){n.hidden=now>new Date(n.dataset.end+'T23:59:59')});
 }
@@ -835,7 +850,7 @@ document.getElementById("top").addEventListener("click",function(e){e.preventDef
 var d=new Date(),day=d.getDay(),min=d.getHours()*60+d.getMinutes();
 var HOL={"2026-12-25":"성탄절","2027-01-01":"새해 첫날","2027-02-06":"설 연휴","2027-02-07":"설날","2027-02-08":"설 연휴","2027-02-09":"설날 대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"노동절 대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"제헌절 대체공휴일","2027-08-15":"광복절","2027-08-16":"광복절 대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"개천절 대체공휴일","2027-10-09":"한글날","2027-10-11":"한글날 대체공휴일","2027-12-25":"성탄절","2027-12-27":"성탄절 대체공휴일"};
 /* 임시 휴진: d=날짜, t=full(종일)·am(오전)·pm(오후). 여기에 한 줄씩 추가하세요. */
-var CLO=[{d:"2026-11-20",t:"full"}];
+var CLO=window.CLOX||[];
 var pad=function(n){return("0"+n).slice(-2)};
 var key=function(x){return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())};
 var ds=key(d),hol=HOL[ds],clo=CLO.filter(function(c){return c.d===ds})[0];
@@ -849,7 +864,7 @@ if(sl&&clo){sl=clo.t==="full"?null:sl.filter(function(x){return clo.t==="am"?x[0
 var xnote=clo&&clo.t!=="full"&&sl?tl[clo.t]:"";
 var b=document.getElementById("badge"),s=document.getElementById("sub");
 document.getElementById("today").textContent="오늘은 "+names[day]+"이에요";
-if(!sl){b.textContent=hol?"공휴일 휴진":clo?"임시 휴진":"휴진";b.className="badge off";s.textContent=hol?"오늘은 "+hol+"(공휴일)이라 쉬어요.":clo?"오늘은 임시 휴진이에요.":"오늘은 쉬어요."}
+if(!sl){b.textContent=hol?"공휴일 휴진":clo?"임시 휴진":"휴진";b.className="badge off";s.textContent=hol?"오늘은 "+hol+"(공휴일)이라 쉬어요.":clo?clo.n?"오늘은 "+clo.n+"라 쉬어요.":"오늘은 임시 휴진이에요.":"오늘은 쉬어요."}
 else{var open=sl.some(function(x){return min>=x[0]&&min<x[1]});b.textContent=open?"진료 중":"진료 시간 아님";b.className=open?"badge":"badge off";
 var f=function(m){return Math.floor(m/60)+":"+("0"+m%60).slice(-2)};
 s.textContent="오늘 진료 "+f(sl[0][0])+" ~ "+f(sl[sl.length-1][1])+(sl.length>1?" (점심 13:00 ~ 14:00)":"")+" · 예약 후 방문해 주세요."+(xnote?" ("+xnote+")":"")}
@@ -859,7 +874,7 @@ if(d>e){n.classList.add("old");n.querySelector("small").textContent="지난 공�
 var up=[],t0=new Date(d.getFullYear(),d.getMonth(),d.getDate()),i,x,k,c2;
 for(i=1;i<=45&&up.length<5;i++){x=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i);k=key(x);
 c2=CLO.filter(function(c){return c.d===k})[0];
-if(HOL[k]||c2)up.push((x.getMonth()+1)+"월 "+x.getDate()+"일("+names[x.getDay()].charAt(0)+") "+(HOL[k]?HOL[k]+" 휴진":tl[c2.t]))}
+if(HOL[k]||c2)up.push((x.getMonth()+1)+"월 "+x.getDate()+"일("+names[x.getDay()].charAt(0)+") "+(HOL[k]?HOL[k]+" 휴진":c2.n?c2.n+" 휴진":tl[c2.t]))}
 if(up.length){var u=document.getElementById("upc");u.hidden=false;u.innerHTML="<b>다가오는 휴진</b> "+up.join(" · ")}
 })();
 </script>

@@ -1,0 +1,48 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>달소아과 홈페이지 관리</title>
+<style>:root{color-scheme:light dark;--bg:#f6f7fb;--cd:#fff;--tx:#0f1536;--ln:#d9dcea}@media(prefers-color-scheme:dark){:root{--bg:#0a0d24;--cd:#131939;--tx:#eef0ff;--ln:#303968}}
+body{margin:0 auto;max-width:860px;padding:16px 16px 90px;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,sans-serif}
+section{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:14px 0}h2{font-size:18px;margin:0 0 10px}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;box-sizing:border-box}textarea{width:100%}
+.r{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.r input{flex:1;min-width:120px}button{cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:1px solid var(--ln);padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.main{background:#4338ca;color:#fff;font-weight:700}</style></head><body>
+<h1>홈페이지 관리</h1>
+<section><h2>1. GitHub 연결</h2><div class="r"><input id="repo" placeholder="계정이름/저장소이름"><input id="branch" value="main"><input id="token" type="password" placeholder="접근 토큰"></div>
+<label><input type="checkbox" id="keep"> 이 컴퓨터에 토큰 저장 (병원 관리자 PC에서만)</label> <button id="load">불러오기</button></section>
+<div id="app"></div>
+<div class="bar"><span id="msg">불러오기를 눌러 주세요.</span><button class="main" id="save" disabled>홈페이지에 저장</button><button id="down">파일로 내려받기</button></div>
+<script src="data.js"></script>
+<script>(function(){
+var D=window.DK,sha=null,dirty=false,$=function(i){return document.getElementById(i)};
+function el(tag,props,parent){var n=Object.assign(document.createElement(tag),props);if(parent)parent.appendChild(n);return n}
+function msg(t){$('msg').textContent=t}
+function changed(){dirty=true;msg('저장하지 않은 변경이 있어요.')}
+function field(row,obj,key,label,type){var i=el('input',{type:type||'text',value:obj[key]||'',placeholder:label,title:label},row);i.setAttribute('aria-label',label);i.oninput=function(){obj[key]=i.value;changed()};return i}
+function section(title){var s=el('section',{},$('app'));el('h2',{textContent:title},s);return s}
+function list(title,arr,draw,blank){var s=section(title),box=el('div',{},s);
+ function paint(){box.textContent='';arr.forEach(function(it,i){var r=el('div',{className:'r'},box);draw(r,it);
+  el('button',{textContent:'↑',title:'위로',onclick:function(){if(i){arr.splice(i-1,0,arr.splice(i,1)[0]);changed();paint()}}},r);
+  el('button',{textContent:'삭제',onclick:function(){arr.splice(i,1);changed();paint()}},r)})}
+ el('button',{textContent:'+ 추가',onclick:function(){arr.push(blank());changed();paint()}},s);paint()}
+function render(){$('app').textContent='';
+ list('휴진 등록',D.closures,function(r,c){field(r,c,'from','시작일','date');field(r,c,'to','종료일','date');
+  var s=el('select',{},r);[['full','종일'],['am','오전'],['pm','오후']].forEach(function(o){el('option',{value:o[0],textContent:o[1]},s)});s.value=c.t;s.onchange=function(){c.t=s.value;changed()};
+  field(r,c,'n','사유 (예: 겨울휴가)')},function(){return{from:'',to:'',t:'full',n:''}});
+ var s=section('클리닉 신환 접수 일시'),r=el('div',{className:'r'},s);field(r,D.clinic,'date','접수일','date');field(r,D.clinic,'time','시간','time');el('small',{textContent:'날짜를 비우면 안내가 숨겨집니다.'},s);
+ s=section('의료진 약력 (한 줄에 한 항목)');['약력','학회활동','주요 진료분야','주요 논문'].forEach(function(n,i){el('p',{textContent:n},s);var t=el('textarea',{rows:i?5:12,value:D.cv[i].join('\n')},s);t.setAttribute('aria-label',n);t.oninput=function(){D.cv[i]=t.value.split('\n').map(function(x){return x.trim()}).filter(Boolean);changed()}});
+ [['비급여 행위료',D.proc,['분류','명칭','비용(원)']],['비급여 약제비',D.drug,['명칭','특이사항','비용(원)']],['제증명수수료',D.cert,['명칭','특이사항','비용(원)']]].forEach(function(x){list(x[0],x[1],function(r,row){x[2].forEach(function(l,i){field(r,row,i,l)})},function(){return['','','']})})}
+function check(){var bad=D.closures.some(function(c){return!c.from||(c.to&&c.to<c.from)});if(bad){alert('휴진의 시작일과 종료일을 확인해 주세요.');return false}if(D.clinic.date&&!D.clinic.time){alert('접수 시간을 입력해 주세요.');return false}return true}
+function text(){return 'window.DK='+JSON.stringify(D,null,1)+';\n'}
+function api(method,body){var url='https://api.github.com/repos/'+$('repo').value.trim()+'/contents/data.js';if(method==='GET')url+='?ref='+encodeURIComponent($('branch').value.trim());
+ return fetch(url,{method:method,cache:'no-store',headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function fail(c){msg(c===401?'토큰이 올바르지 않아요.':c===403?'토큰에 쓰기 권한이 없어요.':c===404?'저장소 또는 data.js를 찾지 못했어요.':c===409?'다른 곳에서 먼저 수정됐어요. 다시 불러와 주세요.':'실패했어요. 연결을 확인해 주세요. '+c)}
+$('load').onclick=function(){if(dirty&&!confirm('저장하지 않은 변경을 버릴까요?'))return;msg('불러오는 중…');api('GET').then(function(j){
+ var raw=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),function(c){return c.charCodeAt(0)}));
+ D=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));sha=j.sha;dirty=false;render();$('save').disabled=false;msg('최신 내용을 불러왔어요.');
+ try{localStorage.setItem('dk-repo',$('repo').value);localStorage.setItem('dk-branch',$('branch').value);if($('keep').checked)localStorage.setItem('dk-token',$('token').value);else localStorage.removeItem('dk-token')}catch(e){}}).catch(fail)};
+$('save').onclick=function(){if(!check())return;var b='';new TextEncoder().encode(text()).forEach(function(x){b+=String.fromCharCode(x)});$('save').disabled=true;msg('저장 중…');
+ api('PUT',{message:'홈페이지 내용 수정',content:btoa(b),sha:sha,branch:$('branch').value.trim()}).then(function(j){sha=j.content.sha;dirty=false;msg('저장했어요. 몇 분 뒤 홈페이지에 반영됩니다.')}).catch(fail).then(function(){$('save').disabled=false})};
+$('down').onclick=function(){if(!check())return;var a=el('a',{href:URL.createObjectURL(new Blob([text()],{type:'text/javascript'})),download:'data.js'});a.click()};
+window.onbeforeunload=function(){if(dirty)return true};
+try{$('repo').value=localStorage.getItem('dk-repo')||'';$('branch').value=localStorage.getItem('dk-branch')||'main';var t=localStorage.getItem('dk-token');if(t){$('token').value=t;$('keep').checked=true}}catch(e){}
+if(D)render();
+})();</script></body></html>
