@@ -4,17 +4,19 @@ body{margin:0 auto;max-width:860px;padding:16px 16px 90px;background:var(--bg);c
 section{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:16px;margin:14px 0}h2{font-size:18px;margin:0 0 10px}
 input,select,textarea,button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;box-sizing:border-box}textarea{width:100%}
 .r{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.r input{flex:1;min-width:120px}button{cursor:pointer}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:1px solid var(--ln);padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.main{background:#4338ca;color:#fff;font-weight:700}</style></head><body>
-<h1>홈페이지 관리</h1>
-<section><h2>1. GitHub 연결</h2><div class="r"><input id="repo" placeholder="계정이름/저장소이름"><input id="branch" value="main"><input id="token" type="password" placeholder="접근 토큰"></div>
-<label><input type="checkbox" id="keep"> 이 컴퓨터에 토큰 저장 (병원 관리자 PC에서만)</label> <button id="load">불러오기</button></section>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:1px solid var(--ln);padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.main{background:#4338ca;color:#fff;font-weight:700}[hidden]{display:none!important}#login{max-width:340px;margin:14vh auto;display:flex;flex-direction:column;gap:10px;text-align:center}#login input{width:100%}#login h1{font-size:20px;margin:0}#setup{display:flex;flex-direction:column;gap:10px}a{color:inherit}</style></head><body>
+<section id="login"><h1>달소아과 홈페이지 관리</h1><p id="guide"></p>
+<div id="setup"><input id="repo" placeholder="계정이름/저장소이름" aria-label="저장소"><input id="branch" value="main" aria-label="브랜치"><input id="token" type="password" placeholder="GitHub 접근 토큰" aria-label="토큰"></div>
+<form id="form"><input id="pw" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password"><p><button class="main" id="go">로그인</button></p></form>
+<p id="lmsg" role="alert"></p><a href="#" id="reset">토큰·비밀번호 다시 설정</a></section>
+<div id="main" hidden><h1>홈페이지 관리</h1><button id="load">다시 불러오기</button> <button id="out">로그아웃</button>
 <div id="app"></div>
-<div class="bar"><span id="msg">불러오기를 눌러 주세요.</span><button class="main" id="save" disabled>홈페이지에 저장</button><button id="down">파일로 내려받기</button></div>
-<script src="data.js"></script>
+<div class="bar"><span id="msg">불러오기를 눌러 주세요.</span><button class="main" id="save" disabled>홈페이지에 저장</button><button id="down">파일로 내려받기</button></div></div>
+
 <script>(function(){
-var D=window.DK,sha=null,dirty=false,$=function(i){return document.getElementById(i)};
+var D=null,token="",sha=null,dirty=false,$=function(i){return document.getElementById(i)};
 function el(tag,props,parent){var n=Object.assign(document.createElement(tag),props);if(parent)parent.appendChild(n);return n}
-function msg(t){$('msg').textContent=t}
+function msg(t){$('msg').textContent=t;$('lmsg').textContent=t}
 function changed(){dirty=true;msg('저장하지 않은 변경이 있어요.')}
 function field(row,obj,key,label,type){var i=el('input',{type:type||'text',value:obj[key]||'',placeholder:label,title:label},row);i.setAttribute('aria-label',label);i.oninput=function(){obj[key]=i.value;changed()};return i}
 function section(title){var s=el('section',{},$('app'));el('h2',{textContent:title},s);return s}
@@ -33,16 +35,30 @@ function render(){$('app').textContent='';
 function check(){var bad=D.closures.some(function(c){return!c.from||(c.to&&c.to<c.from)});if(bad){alert('휴진의 시작일과 종료일을 확인해 주세요.');return false}if(D.clinic.date&&!D.clinic.time){alert('접수 시간을 입력해 주세요.');return false}return true}
 function text(){return 'window.DK='+JSON.stringify(D,null,1)+';\n'}
 function api(method,body){var url='https://api.github.com/repos/'+$('repo').value.trim()+'/contents/data.js';if(method==='GET')url+='?ref='+encodeURIComponent($('branch').value.trim());
- return fetch(url,{method:method,cache:'no-store',headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+ return fetch(url,{method:method,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)}).then(function(r){if(!r.ok)throw r.status;return r.json()})}
 function fail(c){msg(c===401?'토큰이 올바르지 않아요.':c===403?'토큰에 쓰기 권한이 없어요.':c===404?'저장소 또는 data.js를 찾지 못했어요.':c===409?'다른 곳에서 먼저 수정됐어요. 다시 불러와 주세요.':'실패했어요. 연결을 확인해 주세요. '+c)}
-$('load').onclick=function(){if(dirty&&!confirm('저장하지 않은 변경을 버릴까요?'))return;msg('불러오는 중…');api('GET').then(function(j){
+function pull(){msg('불러오는 중…');return api('GET').then(function(j){
  var raw=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),function(c){return c.charCodeAt(0)}));
- D=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));sha=j.sha;dirty=false;render();$('save').disabled=false;msg('최신 내용을 불러왔어요.');
- try{localStorage.setItem('dk-repo',$('repo').value);localStorage.setItem('dk-branch',$('branch').value);if($('keep').checked)localStorage.setItem('dk-token',$('token').value);else localStorage.removeItem('dk-token')}catch(e){}}).catch(fail)};
+ D=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));sha=j.sha;dirty=false;render();$('save').disabled=false;msg('최신 내용을 불러왔어요.')})}
+var saved=null;try{saved=JSON.parse(localStorage.getItem('dk-login'))}catch(e){}
+function mode(){$('setup').hidden=!!saved;$('reset').hidden=!saved;$('guide').textContent=saved?'비밀번호를 입력해 주세요.':'처음 한 번만 저장소와 토큰을 넣고, 사용할 비밀번호를 정해 주세요. (8자 이상)'}
+function key(pw,salt){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+function arr(a){return Array.from(new Uint8Array(a))}
+function enter(){return pull().then(function(){$('login').hidden=true;$('main').hidden=false;$('pw').value=$('token').value=''})}
+$('form').onsubmit=function(ev){ev.preventDefault();var pw=$('pw').value;$('go').disabled=true;msg('확인 중…');var p;
+ if(saved){$('repo').value=saved.repo;$('branch').value=saved.branch;
+  p=key(pw,new Uint8Array(saved.salt)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(saved.iv)},k,new Uint8Array(saved.data))}).then(function(b){token=new TextDecoder().decode(b);return enter().catch(fail)},function(){msg('비밀번호가 맞지 않아요.')})}
+ else if(pw.length<8||!$('token').value.trim()||!$('repo').value.trim()){msg('저장소, 토큰, 8자 이상의 비밀번호를 입력해 주세요.');p=Promise.resolve()}
+ else{token=$('token').value.trim();var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  p=enter().then(function(){return key(pw,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(token))}).then(function(b){saved={repo:$('repo').value.trim(),branch:$('branch').value.trim(),salt:arr(salt),iv:arr(iv),data:arr(b)};try{localStorage.setItem('dk-login',JSON.stringify(saved))}catch(e){}mode()})}).catch(fail)}
+ p.then(function(){$('go').disabled=false})};
+$('reset').onclick=function(ev){ev.preventDefault();try{localStorage.removeItem('dk-login')}catch(e){}saved=null;mode();msg('')};
+$('out').onclick=function(){location.reload()};
+$('load').onclick=function(){if(dirty&&!confirm('저장하지 않은 변경을 버릴까요?'))return;pull().catch(fail)};
 $('save').onclick=function(){if(!check())return;var b='';new TextEncoder().encode(text()).forEach(function(x){b+=String.fromCharCode(x)});$('save').disabled=true;msg('저장 중…');
  api('PUT',{message:'홈페이지 내용 수정',content:btoa(b),sha:sha,branch:$('branch').value.trim()}).then(function(j){sha=j.content.sha;dirty=false;msg('저장했어요. 몇 분 뒤 홈페이지에 반영됩니다.')}).catch(fail).then(function(){$('save').disabled=false})};
 $('down').onclick=function(){if(!check())return;var a=el('a',{href:URL.createObjectURL(new Blob([text()],{type:'text/javascript'})),download:'data.js'});a.click()};
 window.onbeforeunload=function(){if(dirty)return true};
-try{$('repo').value=localStorage.getItem('dk-repo')||'';$('branch').value=localStorage.getItem('dk-branch')||'main';var t=localStorage.getItem('dk-token');if(t){$('token').value=t;$('keep').checked=true}}catch(e){}
-if(D)render();
+try{localStorage.removeItem('dk-token')}catch(e){}
+mode();
 })();</script></body></html>
